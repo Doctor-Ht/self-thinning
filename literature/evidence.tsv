@@ -1,0 +1,23 @@
+编号	作者或来源	文题	原文链接	核对位置	与本次模型的关系	证据深度
+A1	Yoda et al. (1963)	Self-thinning in Overcrowded Pure Stands under Cultivated and Natural Conditions	https://eurekamag.com/research/025/436/025436252.pdf#page=16	pp. 122–123，式 (3)–(5)	几何相似及覆盖条件得到 −3/2。	原文段落
+A2	Mithen, Harper & Weiner (1984)	Growth and mortality of individual plants as a function of “available area”	https://www.jacobweiner.dk/download/mithen_et_al_1984.pdf	p. 57，多边形与死亡	用最近点多边形衡量个体可用面积已有实测。	原文段落
+A3	Adler (1996)	A model of self-thinning through local competition	https://doi.org/10.1073/pnas.93.18.9980	pp. 9980–9982，局部作用与有效株数、图 4 后阈值比较	质量与距离决定竞争，主要用质量加权有效数，另有阈值死亡比较。	期刊元数据与全文转录交叉核对
+A4	Krug (1997)	Origins of scale invariance in growth processes	https://www.thp.uni-koeln.de/krug/teaching-Dateien/SS2012/Advances.pdf#page=12	§2.2.2，p. 149 起	竞争可产生横向尺度，联系质量时采用高度与质量的尺度关系。	原文段落
+A5	Li, Wu & Zou (2000)	Self-thinning rule: a causal interpretation from ecological field theory	https://pdodds.w3.uvm.edu/files/papers/others/2002/larrySelf-thinning.pdf#page=5	式 (24)–(26)	最近邻分布与作用域 D，另用 D 随 M 的 1/3 次方增长。	原文段落
+A6	Roderick & Barnes (2004)	Self-thinning of plant populations from a dynamic viewpoint	https://doi.org/10.1111/j.0269-8463.2004.00832.x	动态斜率与干重收支	总干重变化和动态指数之间已有关系。	出版页可见段落
+A7	Abellanas et al. (2016)	A forest simulation approach using weighted Voronoi diagrams	https://doi.org/10.5424/fs/2016252-08021	摘要和模型部分，Vorest	空间显式分区、生长、竞争、死亡已组合用于林分模拟。	原文段落
+A8	Mrad et al. (2020)	Recovering the Metabolic, Self-Thinning, and Constant Final Yield Rules in Mono-Specific Stands	https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2020.00062/full	表 1，式 (35)–(36)、(46)–(50)，图 4–6	八类机制，指数比值、显式异速关系、空间隐式个体模拟。	全文与公式
+A9	Pretzsch et al. (2023)	Competition-based mortality and tree losses. An essential component of net primary productivity	https://mediatum.ub.tum.de/doc/1713755/1713755.pdf	摘要，生产量和死亡损失	死亡损失与总产量已有实证核算。	原文段落
+A10	韩文轩、方精云 (2008)	植物种群的自然稀疏规律——−3/2 还是 −4/3？	https://xbna.pku.edu.cn/CN/abstract/abstract2171.shtml	中文综述摘要	给出两类理论及上限与轨迹的区别。	摘要
+A11	Reynolds & Ford (2005)	Improving competition representation in theoretical models of self-thinning: a critical review	https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.1365-2745.2005.00976.x	Principal assumptions of self-thinning models	对充分利用、总资源利用率恒定以及密度依赖死亡假设的批评。分区和恒定总输入也需检验。	出版页可见段落
+B1	Ahn et al. (2017)	Faster Algorithms for Growing Prioritized Disks	https://doi.org/10.4230/LIPIcs.ISAAC.2017.3	§1，首次相遇与优先级	增长圆盘相碰淘汰的算法先例，固定优先级不保证双向胜率下界。	原文段落
+B2	Baccelli, Mathieu & Norros (2014, preprint)	On Spatial Point Processes with Uniform Births and Deaths by Random Connection	https://arxiv.org/abs/1408.6888	摘要	成对相遇及一方死亡，研究含出生的平稳系统。	摘要
+B3	Lanoue (2014, preprint)	The Metric Coalescent	https://arxiv.org/pdf/1406.1131	有限支撑构造，转移速率	距离决定相遇率，赢家接收输家质量。	原文段落
+B4	Oshanin et al. (1994)	Anomalous Steady-State Properties of Long-Range A + A → 0 Reactions	https://www.lptmc.jussieu.fr/user/oshanin/PAPERS/30.pdf	引言，式 (1)–(3) 后	对长程双消失反应的早期衰减指数 d/z 有回顾，正文主问题有持续输入。	原文段落
+B5	Romá, Horowitz & Albano (2002, preprint)	A numerical study of the development of bulk scale-free structures upon growth of self-affine aggregates	https://arxiv.org/pdf/cond-mat/0210200	§II，式 (4)–(5)、(27)–(30)	紧致沉积树的质量对宽度给出 d+z 组合，研究已停止生长的树。	全文与公式
+B6	Bab, Fabricius & Albano (2007, preprint)	On the occurrence of oscillatory modulations in the power-law behavior of dynamic and kinetic processes in fractals	https://arxiv.org/abs/0708.2222	摘要与引言	离散尺度下有幂律叠加振荡的先例，机制与本文构造不同。	预印本摘要
+C1	Bramson, Cox & Le Gall (2001)	Super-Brownian Limits of Voter Model Clusters	https://projecteuclid.org/journals/annals-of-probability/volume-29/issue-3/Super-Brownian-Limits-of-Voter-Model-Clusters/10.1214/aop/1015345593.full	§3 的游程表示，定理 4(b) 与式 (4.2)，p. 1013	单初始点条件路径极限，用于更高维的幸存历史积分。	全文与定理
+C2	Cox & Perkins (2002, draft)	An application of the voter model–super-Brownian motion invariance principle	https://personal.math.ubc.ca/~perkins/anapplicationofthevotermodelsuperbrownianmotion.pdf	定理 1 与式 (1.2)–(1.4)、总质量拉普拉斯变换	整理 Bramson 和 Griffeath 的存活概率及条件指数极限。	全文与定理
+C3	Merle (2006, preprint)	Hitting probability of a distant point for the voter model started with a single one	https://arxiv.org/pdf/math/0609826	§2.2，式 (7) 与定理 2	多类型对应和条件过程收敛的复核。	全文与定理
+C4	Janson (2007)	Brownian excursion area, Wright’s constants in graph enumeration, and other Brownian areas	https://arxiv.org/abs/0704.2289	Brownian meander area 部分	条件正路径下的面积与矩已有理论，不主张面积思想首创。	综述与相关章节
+C5	A review on self-thinning in mussels (2005)	A review on self-thinning in mussels	https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0718-19572005000100001	空间与食物限制的区别	非植物实例需考虑多层覆盖、食物通量和空间竞争。	公开可见段落

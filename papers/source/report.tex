@@ -1,0 +1,53 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=24pt,headsep=6.5mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,fontspec,hyperref,tabularx,array}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\definecolor{ink}{HTML}{142F3D}\definecolor{sea}{HTML}{006D60}
+\definecolor{clay}{HTML}{A84B22}\definecolor{mut}{HTML}{46616C}
+\definecolor{rulecol}{HTML}{B7CFCC}\definecolor{shade}{HTML}{EAF5F2}
+\definecolor{warm}{HTML}{FAF1E9}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={自疏指数的文献查重与普适性},pdfauthor={Doctor-Ht}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 数学生态学\quad /\quad 竞争与尺度律}
+\fancyhead[R]{\small\sffamily\color{mut}个人兴趣笔记\quad / \quad 未经独立验证}
+\fancyfoot[L]{\small\sffamily\color{mut}研究笔记\quad 局部淘汰与幸存者累积量}
+\fancyfoot[R]{\small\sffamily\color{sea}\bfseries \thepage\enspace /\enspace 10}
+\newcommand{\TT}[2]{\pdfbookmark[1]{#2}{p\thepage}{\sffamily\bfseries\color{sea}\small #1\par}\vspace{.8mm}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2\par}\vspace{2mm}}
+\newcommand{\HH}[1]{\vspace{1.9mm}{\sffamily\bfseries\color{sea}\fontsize{12.3}{16}\selectfont #1\par}\vspace{.3mm}}
+\newcommand{\lead}[1]{{\sffamily\color{ink}\bfseries #1}}
+\newcommand{\note}[2][shade]{\par\vspace{1.5mm}\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\sffamily\color{ink}#2}}\endgroup\par}
+\newcommand{\capline}[1]{{\sffamily\color{mut}\footnotesize #1\par}}
+\newcommand{\source}[1]{\hyperlink{ref#1}{\textcolor{sea}{\textsf{[#1]}}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\mm}{\overline{m}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rn}{\mathcal R}
+\newcommand{\atime}{\ell_t}
+\newcommand{\vtime}{\ell_s}
+\newcommand{\savg}[1]{\left\langle #1\right\rangle_t}
+\newcommand{\R}{\mathbb R}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\entry}[3]{\par\noindent\hangindent=2.2em\hypertarget{ref#1}{\makebox[2.2em][l]{\color{clay}\sffamily\bfseries #1}}\href{#2}{#3}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\linespread{1.18}\raggedbottom\emergencystretch=2em
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\input{part01}
+\input{part02}
+\input{part03}
+\input{part04}
+\input{part05}
+\input{part06}
+\input{part07}
+\input{part08}
+\input{part09}
+\input{part10}
+\end{document}

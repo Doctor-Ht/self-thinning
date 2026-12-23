@@ -1,0 +1,237 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=23pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,fontspec,hyperref}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\definecolor{ink}{HTML}{142E35}\definecolor{sea}{HTML}{007768}
+\definecolor{copper}{HTML}{AF4925}\definecolor{mut}{HTML}{49636A}
+\definecolor{rulecol}{HTML}{C1D6D2}\definecolor{shade}{HTML}{EDF6F3}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={从局部竞争到自疏指数},pdfauthor={Doctor-Ht}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 数学生态学\quad /\quad 植物自疏}
+\fancyhead[R]{\small\sffamily\color{mut}个人兴趣笔记\quad / \quad 未经独立验证}
+\fancyfoot[L]{\small\sffamily\color{mut}局部竞争、资源分配与幸存者生物量}
+\fancyfoot[R]{\small\sffamily\color{sea}\bfseries \thepage\enspace /\enspace 6}
+\newcommand{\TT}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1mm}{\sffamily\bfseries\fontsize{21}{27}\selectfont #2\par}\vspace{2.7mm}}
+\newcommand{\HH}[1]{\vspace{2mm}{\sffamily\bfseries\color{sea}\fontsize{12.4}{16}\selectfont #1\par}\vspace{.3mm}}
+\newcommand{\lead}[1]{{\sffamily\color{ink}\bfseries #1}}
+\newcommand{\note}[1]{\par\vspace{2mm}\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\sffamily\color{ink}#1}}\endgroup\par}
+\newcommand{\captionx}[1]{{\sffamily\color{mut}\footnotesize #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\mm}{\overline{m}}
+\newcommand{\At}{I(t)}
+\newcommand{\rr}{r_i}
+\newcommand{\dd}{D_\alpha}
+\newcommand{\savg}[1]{\left\langle #1\right\rangle_t}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.19}\raggedbottom\emergencystretch=2em
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\TT{01\quad 问题与个体规则}{从局部竞争到自疏指数}
+{\small\sffamily\color{copper}\textbf{发布者声明}\quad 全过程由 astra6.3 推导完成。我本人不是做数学的，未对文中推导做过任何验证。这只是偶然想到的一个问题，出于兴趣记录下来，仅供参考。\par}
+能否推导出 $-3/2$，同时允许植株高矮不同、冠幅不规则，甚至完全不描述株形？下面构造两个空间过程。两者都从局部规则推出同一个尺度指数。把竞争时间对距离的依赖改掉，指数也会改变。
+
+\HH{资源随当前位置分配}
+在边长 $L$、面积 $S=L^2$ 的周期正方形上放置一批同龄植株，位置互异且固定。周期边界消除地块边缘效应。植株只会死亡，不会补充。$\At$ 表示时刻 $t$ 的存活集合，$K(t)=|\At|$。地面每单位面积、每单位时间提供可转化为 $p$ 单位干重的资源。
+
+每个地面点的资源由距离最近的活株获取。到多株等距的边界面积为零，任意分配即可。记植株 $i$ 分到的区域面积为 $A_i(t)$。忽略初始种子质量，规定
+\[
+   \dot m_i(t)=pA_i(t),\qquad \sum_{i\in\At}A_i(t)=S .
+\]
+死亡个体的生物量退出活株统计。空出的资源从死亡时刻起重新分配。
+\par\noindent\includegraphics[width=\linewidth]{local.pdf}
+\captionx{图 1\quad 局部示意。多边形划分的是资源来源，边界随邻株死亡改变。模型不指定根系或树冠的形状。}
+
+\HH{模型一\quad 竞争决出胜负的时间与株距同阶}
+两株相距 $d_{ij}$，约定它们的竞争决出胜负的时刻 $T_{ij}$，从共同萌发时计起。允许不同距离、方向与局部环境产生不同传播速度，仅要求
+\[
+      d_{ij}/V\le T_{ij}\le d_{ij}/u,\qquad 0<u\le V<\infty .
+\]
+若到时双方仍存活，就有一株死亡。若一方已死则跳过。时刻可以预先确定，同时发生的事件依固定次序处理。每次交锋中，给定既往历史后双方获胜的概率均至少为 $\varepsilon>0$。例如 $i$ 取胜的概率可设为 $1/4+m_i/[2(m_i+m_j)]$。
+
+\note{\textbf{要证明的量}\quad 记 $n=\E K/S$，$\mm=\E[\sum_{i\in\At}m_i]/\E K$。后者把重复样地的幸存者合并后求平均。在初始间距已可忽略、有限地块尚未主导的尺度上，将证明 $\mm\asymp(p/u)n^{-3/2}$。符号 $\asymp$ 表示比值有与时间和地块大小无关的正上下界。}
+\newpage
+\TT{02\quad 模型一的证明}{两条界把密度夹在同一尺度上}
+\HH{第一步\quad 排除过密}
+到 $t$ 时，距离小于 $ut$ 的任意两株都已经有机会交锋，所以不可能同时存活。每株周围半径 $ut/2$ 的圆盘互不重叠，且属于该株的资源区。这是由竞争规则推出的内含圆盘，真实分区可以很不规则。只要 $ut\le L$，
+\[
+   K(t)\,\pi(ut/2)^2\le S,\qquad n(t)\le \frac{4}{\pi(ut)^2}.
+\]
+这还无法排除大面积空地。需要证明局部淘汰连锁不会让植株数量下降得更快。
+
+\HH{第二步\quad 控制连锁淘汰所跨越的距离}
+在地面上独立、均匀地选一点 $X$，初始追踪离它最近的植株。每当被追踪者死亡，把标记转给胜者。标记只用于证明，既不移动植株，也不转移质量。设 $D_0$ 是 $X$ 到初始最近植株的平均距离。
+
+把时间分成 $(t/2,t],(t/4,t/2],\ldots$。在任一段 $(s,2s]$ 内，可能与某株交锋的对手必在半径 $2Vs$ 内，且在时刻 $s$ 已存活。此时株距至少为 $us$。把半径 $us/2$ 的互不相交圆盘放到半径 $2Vs+us/2$ 的大圆盘里，得到对手数上界
+\[
+     D=\left\lceil(1+4V/u)^2\right\rceil .
+\]
+不论标记何时转到某株，该株赢下本段所有剩余交锋的条件概率都至少为 $q=\varepsilon^D$。因此本段转移次数 $J$ 满足 $\Pr(J\ge k)\le(1-q)^k$，从而 $\E J\le1/q$。每次转移长度不超过 $2Vs$。对全部时间段求和，记 $R_t$ 为 $X$ 到最近活株的距离，则
+\[
+  \E R_t\le D_0+2Vt/q .
+\]
+另一方面，$K$ 个半径 $z$ 的圆盘覆盖面积至多为 $K\pi z^2$。故 $\Pr(R_t>z)\ge(1-\pi n(t)z^2)_+$。积分得到 $\E R_t\ge2/(3\sqrt{\pi n(t)})$，于是
+\[
+ \frac{4}{9\pi(D_0+2Vt/q)^2}\le n(t)\le\frac4{\pi(ut)^2}.
+\]
+当 $D_0\le ut\le L$ 时，$n(t)\asymp (ut)^{-2}$。常数可能很宽，但不会随时间改变。
+
+\HH{第三步\quad 只给幸存者计账}
+任一活到 $t$ 的个体在每个 $s\le t$ 都拥有至少 $\pi(us/2)^2$ 的资源面积。对它积分得到下界。全地块累计输入 $pSt$ 给出上界。
+\[
+  \frac{\pi p u^2t^3}{12}\le\mm(t)\le\frac{pt}{n(t)} .
+\]
+\note{所以 $\mm(t)\asymp p u^2t^3$。消去 $t$ 即得 \textbf{$\mm(t)\asymp(p/u)n(t)^{-3/2}$}。证明中没有给出株高、冠幅或单株质量随长度变化的函数。}
+\newpage
+\TT{03\quad 模型二的密度界}{允许近邻共存，结果还成立吗？}
+模型一会产生严格的最小株距。现在取消强制淘汰时刻，让每株按连续变化的风险随机死亡。任意近的两株都有机会共同存活一段时间。
+
+\HH{把竞争时间作为可改变的参数}
+沿用第 1 页的资源规则。对每株取最近活邻 $j$，记株距为 $r_i$。给定当前状态，当存活数大于一时，植株 $i$ 在很短的 $\dif t$ 内死亡的概率为 $\lambda_i\dif t+o(\dif t)$，其中
+\[
+ \lambda_i=\frac{a\, b_i}{r_i^\alpha},\qquad 0<\alpha\le1,\qquad
+ 0<b_-\le b_i\le b_+<\infty .
+\]
+这里 $a$ 的单位为长度的 $\alpha$ 次方除以时间。$\alpha=1$ 表示在相对强弱不变时，距离翻倍，特征竞争时间也翻倍。$b_i$ 可反映双方长势。模拟取
+\[
+ b_i=1+\frac{m_j-m_i}{2(m_j+m_i)}\ \in[1/2,3/2].
+\]
+两株质量均为零时取 $b_i=1$。仅余一株时规定 $\lambda_i=0$、$r_i=L$。各株采用独立的随机死亡时钟，速率随状态更新。对任意有限的初始点集，过程最多发生 $K(0)-1$ 次死亡。
+
+\HH{上界\quad 越密集，死亡总速率越大}
+在每个状态下，半径 $r_i/2$ 的圆盘属于各自的资源区，所以 $\sum_i r_i^2\le 4S/\pi$。对凸函数 $x^{-\alpha/2}$ 使用 Jensen 不等式，可得
+\[
+ \sum_i r_i^{-\alpha}\ \ge\
+ K\left(\frac{1}{K}\sum_i r_i^2\right)^{-\alpha/2}
+ \ \ge\ \left(\frac{\pi}{4S}\right)^{\alpha/2} K^{1+\alpha/2}.
+\]
+只要 $K\ge2$，总死亡风险就至少为上式乘以 $a b_-$。对随机样地再次用 Jensen 不等式，有
+\[
+  -n'(t)=\frac1S\,\E\sum_i\lambda_i
+  \ \ge\ b_- a \left(\frac\pi4\right)^{\alpha/2}
+     \big(n(t)-S^{-1}\big)^{1+\alpha/2}.
+\]
+减去 $S^{-1}$ 是为了容纳只剩一株的情形。令 $c=b_-(\pi/4)^{\alpha/2}$，积分得
+\[
+    n(t)\le S^{-1}+\left(\frac{\alpha ca t}{2}\right)^{-2/\alpha}.
+\]
+
+\HH{下界\quad 空地扩大也有速度限制}
+仍令 $R_t$ 表示均匀随机地面点到最近活株的距离，记 $\dd(t)=\E R_t^\alpha$。若负责该点的植株 $i$ 死亡，它的最近邻仍活着，所以新距离至多为旧距离加上 $r_i$。由 $(x+y)^\alpha\le x^\alpha+y^\alpha$，一次死亡使 $R_t^\alpha$ 的增量至多为 $r_i^\alpha$。只有负责该点的植株死亡才有影响，故
+\[
+  \dd'(t)\le b_+ a,\qquad
+  \frac{2}{2+\alpha}[\pi n(t)]^{-\alpha/2}
+      \le\dd(t)\le\dd(0)+b_+at .
+\]
+左侧由第 2 页的圆盘覆盖界对 $\alpha z^{\alpha-1}\dif z$ 积分得到。定义 $\ell=(at)^{1/\alpha}$。在 $\dd(0)^{1/\alpha}\le\ell\le L$ 的范围内，两条界共同给出 \lead{$n(t)\asymp\ell^{-2}$}。
+\newpage
+\TT{04\quad 模型二的生物量界}{幸存者究竟积累了多少生物量？}
+全地块在 $[0,t]$ 内投入的生物量是 $pSt$。若直接除以当前株数，就会把后来死亡的个体也曾摄取的资源算给幸存者。因此这个除法只能给出上界
+\[
+    \mm(t)\le\frac{pt}{n(t)}\lesssim p t\ell^2 .
+\]
+下面建立同阶下界。只考察活到 $t$ 的个体在后半段 $[t/2,t]$ 中获取的资源。
+
+\HH{第一步\quad 用累计死亡数控制幸存者承受的竞争}
+把第 $i$ 株在时刻 $s$ 的任意量记为 $f_i(s)$，定义幸存者在后半段时间的合并平均
+\[
+ \savg{f}=\frac{2}{t S n(t)}\,
+ \E\!\int_{t/2}^t\sum_{i\in I(t)} f_i(s)\,\dif s,\qquad \savg{1}=1.
+\]
+在 $s\le t$ 时，$I(t)\subseteq I(s)$。由于风险非负，幸存者累计风险的期望不超过当时全体活株的累计风险期望。后者等于期望死亡数，
+\[
+ \E\!\int_{t/2}^t \sum_{i\in I(t)}\lambda_i(s)\,\dif s
+ \le\E\!\int_{t/2}^t \sum_{i\in I(s)}\lambda_i(s)\,\dif s
+ = S[n(t/2)-n(t)] .
+\]
+代入 $\lambda_i\ge a b_- r_i^{-\alpha}$，单株状态另加 $L^{-\alpha}$，可得
+\[
+ \savg{r^{-\alpha}}\le
+ \frac{2[n(t/2)-n(t)]}{t\,a b_- n(t)}+L^{-\alpha}
+ \ \lesssim\ \frac1{at} .
+\]
+最后一步使用了第 3 页的密度下界与 $t/2$ 时的上界，二者保证 $n(t/2)/n(t)$ 有常数上界。记号 $\lesssim$ 表示略去与 $t,L$ 无关的正乘数。
+
+\HH{第二步\quad 从累计风险推回资源面积}
+由 $A_i(s)\ge\pi r_i(s)^2/4$，以及 $x\mapsto x^{-2/\alpha}$ 的凸性，得到
+\[
+  \mm(t)\ge \frac{pt}{2}\savg A
+ \ge\frac{\pi pt}{8}\savg{r^2}
+ \ge\frac{\pi pt}{8}\savg{r^{-\alpha}}^{-2/\alpha}
+ \ \gtrsim\ pt\ell^2 .
+\]
+整个推导允许植株大小、空间位置及存活时间彼此相关。特别地，没有把幸存者在过去的资源份额替换成当时全体植株的平均值。
+
+\HH{第三步\quad 消去时间}
+由于 $\ell=(at)^{1/\alpha}$，有 $t=\ell^\alpha/a$。合并上下界后，
+\[
+ \boxed{\quad n(t)\asymp\ell^{-2},\qquad
+ \mm(t)\asymp pt\ell^2\asymp \frac{p}{a}\,n(t)^{-(1+\alpha/2)} .\quad}
+\]
+\note{当 $\alpha=1$ 时得到 $-3/2$，当 $\alpha=1/2$ 时得到 $-5/4$。后一组只用作数学对照。两组有相同的资源分配、生长及偏向较强植株的竞争规则。}
+\newpage
+\TT{05\quad 数值检验}{只改竞争时间，观察斜率是否改变}
+对模型二进行连续时间模拟。边长 $384$，初始每次独立均匀抽取 $384^2=147\,456$ 个位置，$p=a=1$。每组使用 16 个不同的随机种子，两组配对使用相同的初始点集。每次死亡后重新划分受影响的资源区，死亡者的质量单独记账。
+
+\par\noindent\includegraphics[width=\linewidth]{curves.pdf}
+\captionx{图 2\quad 模拟数据，双对数坐标。每点合并 16 次重复。实心点对应 $\ell\in[8,32]$，空心点为其他时刻。虚线仅标出理论斜率，为避免重叠已向上平移。时间从右下方走向左上方。纵轴 k 表示千。}
+
+\HH{同一尺度区间内的拟合结果}
+对每个时刻先合并重复样地，以活株总质量除以活株总数。对区间内的 9 个观测时刻做带截距的双对数最小二乘拟合。右列单独拟合每次模拟后再计算均值和样本标准差。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}ccrrrc@{}}
+\toprule
+$\alpha$ & 理论指数 & $\ell:4\text{--}16$ & $\ell:8\text{--}32$ & $\ell:16\text{--}64$ & 逐次拟合，$\ell:8\text{--}32$\\
+\midrule
+$1$   & $-1.500$ & $-1.505$ & $-1.498$ & $-1.500$ & $-1.497\pm0.020$\\
+$1/2$ & $-1.250$ & $-1.302$ & $-1.268$ & $-1.250$ & $-1.268\pm0.011$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captionx{三个区间部分重叠。这里比较的是相同的特征长度区间 $\ell=t^{1/\alpha}$，两组的实际时刻不同。轨迹内的连续观测有关联，表中标准差只描述重复模拟间的波动。}
+
+\HH{密度与生物量各自对时间的斜率}
+$\alpha=1$ 时，在 $\ell\in[8,32]$，$\log n$ 和 $\log\mm$ 对 $\log t$ 的斜率分别为 $-1.853$ 和 $2.776$。在 $[16,64]$ 则为 $-1.931$ 和 $2.897$。这说明即使质量与密度的斜率接近 $-1.5$，两条时间曲线在有限窗口仍可偏离 $-2$ 与 $3$。
+
+\note{模型二的数值结果仅供比较。程序自检不能验证推导。它不提供天然林的实测证据。判断某个种群是否满足这个模型，还要测量局部的竞争时间及资源分配。}
+\newpage
+\TT{06\quad 结论与边界}{怎样判断这套解释是否适用于植物？}
+\HH{证明给出了什么}
+两种机制都包含三个可以分别检验的条件。第一，资源来自二维地面。第二，每单位面积的净输入在考察阶段有稳定的正上下界。第三，在相对竞争力相近时，局部竞争的特征时间随间距近似线性增长。最后一条是独立的动力学假设，不能由“存在竞争”自动推出。
+
+取参考密度 $n_*>0$、参考质量 $m_*>0$，固定模型参数。模型一取 $\ell=ut$，模型二取 $\alpha=1$、$\ell=at$。在初始平均空隙有统一上界的一系列地块上，让 $t,L$ 同时增大且 $\ell/L\to0$。两侧界意味着
+\[
+  \log\frac{\mm(t)}{m_*}=-\frac32\log\frac{n(t)}{n_*}+O(1),
+  \qquad
+  \lim\frac{\log(\mm(t)/m_*)}{\log(n(t)/n_*)}=-\frac32 .
+\]
+这允许乘法因子在常数范围内变化。仅凭上述证明，不能断言 $\mm n^{3/2}$ 收敛到固定值，也不能保证瞬时对数导数恰好为 $-3/2$。在固定大小的地块中，最后一株存活后密度不再下降。
+
+\HH{一个直接的反例}
+即使保持原有的竞争时钟，若活株有持续的比例损耗，生长规则变为 $\dot m_i=p A_i-\delta m_i$，其中 $\delta>0$，每次死亡又会减少活株总质量 $B$。因此
+\[
+      B(t)\le \frac{pS}{\delta}(1-e^{-\delta t}),\qquad
+      \mm(t)\le\frac{p}{\delta n(t)} .
+\]
+在密度趋近于零的极限，这个上界不允许 $n^{-3/2}$ 持续成立。由此可以分辨，指数中的额外 $1/2$ 依赖于生长能够在逐渐延长的竞争时间内持续积累。
+
+\HH{可以用独立观测区分的预测}
+\lead{邻株距离。} 在大小比、环境和年龄相近的组内，跟踪最近邻死亡或更替。模型二在 $\alpha=1$ 时预测，最近邻距离翻倍，个体瞬时死亡风险约减半。应按实际邻居更新距离，避免把一次测量外推到整个生长期。
+
+\lead{生物量增量。} 对每次调查的活株位置作最近邻资源分区，比较单株干重增量与同期资源面积的时间积分。若长期呈系统性偏差，需修改生长机制。仅靠斜率吻合无法区分竞争模型。
+
+\HH{相关工作与复现}
+{\small
+\href{https://eurekamag.com/research/025/436/025436252.pdf#page=16}{Yoda 等（1963）}在原文第 122--123 页给出几何相似模型。
+\href{https://pubmed.ncbi.nlm.nih.gov/11607703/}{Adler（1996，PNAS）}讨论了从局部相互作用产生自疏的动态模型。
+\href{https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2020.00062/full}{2020 年的综述}比较了多类机制。本文的两组具体规则与界限是本次构造，未作首创性判定，也未经同行评议。
+
+在 \texttt{simulations} 中依次运行 \texttt{node previous.js} 和 \texttt{python analyze\_early.py} 即可复算。脚本只依赖 Node.js 和 Python 标准库。程序使用随状态改变的拒绝采样来产生死亡事件，并在相邻事件之间按固定面积对生长量精确积分。32 次运行的面积及生物量守恒检查中，最大归一化误差小于 $3\times10^{-14}$。}
+\end{document}

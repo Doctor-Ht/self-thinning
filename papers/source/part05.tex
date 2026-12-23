@@ -1,0 +1,44 @@
+\TT{05\quad 候选定理与证明，第二部分}{小间距尾界补上了原先的证明缺口}
+\HH{当 $z>1$，控制极近邻对造成的快速跳跃}
+固定 $s>0$ 和 $x<D$。活点的最近邻距离只能增加。若某点活到 $s$ 且 $r_i(s)\le x$，它在 $[s/2,s]$ 全段均处于至少 $b_-a x^{-z}$ 的删除风险下。对“活着且距离不超过 $x$”的指示量使用退出率下界，再对 $s/2$ 的活点求和，有
+\[
+ \frac1S\E\#\{i\in I(s):r_i(s)\le x\}
+ \le n(s/2)\,e^{-b_-as/(2x^z)}
+ \le C\ell_s^{-d}e^{-c(\ell_s/x)^z}.
+\]
+这一步不需要把未来是否有近邻当作独立事件。该集合只会失去成员。积分上式，对任意 $k>0$ 得 $S^{-1}\E\sum_i r_i^{-k}\le C_k\ell_s^{-d-k}$。其中 $x\ge\ell_s$ 的部分直接用密度上界。
+
+记 $J_s$ 为 $X$ 最近的活点。给定截断距离 $H$，在 $R_s<H$ 时，点 $i$ 所负责且被截断球覆盖的地面测度至多为 $CH^d$。因此
+\[
+ \E[\ind_{\{R_s<H\}}r_{J_s}^{-k}]
+ \le C_k H^d\ell_s^{-d-k}.
+\]
+取 $k>\max\{z-1,d(z-1)\}$，$\eta=d(z-1)/k<1$。截断距离 $R_s\wedge H$ 单次最多增加 $r_{J_s}$。用风险上界和 Hölder 不等式，
+\[
+ \frac{\dif}{\dif s}\E(R_s\wedge H)
+ \le C a \E[\ind_{\{R_s<H\}} r_{J_s}^{1-z}]
+ \le C a H^\eta\ell_s^{1-z-\eta}.
+\]
+以 $as=\ell_s^z$ 换元，右侧积分只需 $\int_0^{\ell_t} u^{-\eta}\dif u<\infty$。取 $H=B\ell_t$，
+\[
+ \Pr(R_t\ge H)\le \E(R_t\wedge H)/H
+ \le B^{-1}+CB^{\eta-1}.
+\]
+取足够大的固定 $B$ 使右式小于 $1/2$，结合第 4 页覆盖界即得 $n(t)\gtrsim\ell_t^{-d}$。
+
+\HH{单独控制活到终点的对象}
+定义 $\langle f\rangle=2\E\int_{t/2}^t\sum_{i\in I(t)}f_i(s)\,\dif s/[t S n(t)]$。终点幸存者是过去活点的子集。全体活点累计风险的期望等于期望死亡数，故
+\[
+ \langle r^{-z}\rangle\le
+ \frac{2[n(t/2)-n(t)]}{t\,a b_- n(t)}+D^{-z}\lesssim\ell_t^{-z}.
+\]
+由内含球与凸性，$\mm\ge cpt\langle r^d\rangle\ge cpt\langle r^{-z}\rangle^{-d/z}\gtrsim pt\ell_t^d$。全部投入给出上界 $\mm\le pt/n(t)$。两界证明了第 4 页的结论，未转移任何死者的历史质量。\hfill$\square$
+
+\HH{推广\quad 若过去的产出会损耗}
+令 $h(v)\ge0$ 随年龄 $v$ 非增、局部可积，$H(t)=\int_0^t h(v)\dif v$，存量改为 $m_i^h=p\int_0^t h(t-s) A_i(s)\dif s$。仍要求风险满足第 4 页的界限。对每个终点幸存者，随着邻体消失，$A_i(s)$ 只增不减。它与 $h(t-s)$ 同向变化，故由积分形式的切比雪夫不等式，
+\[
+ m_i^h\ge\frac{H(t)}{t}\,p\int_0^t A_i(s)\dif s,\qquad
+ \boxed{\ \mm_h\asymp pH(t)/n(t)\ } .
+\]
+右式下界来自同一轨迹上刚证明的无损累计量界，上界来自加权总输入。若 $h(v)=(1+v/\tau)^{-\beta}$，固定 $\tau$ 且 $t\gg\tau$，$0\le\beta<1$ 给出指数 $-1-(1-\beta)z/d$。$\beta=1$ 给出 $n^{-1}\log(1+t/\tau)$ 量级，$\beta>1$ 或指数损耗给出 $n^{-1}$ 量级。即使淘汰规则完全相同，计入历史的方式也能改变斜率。
+\newpage
